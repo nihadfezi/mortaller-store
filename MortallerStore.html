@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Mortaller Store v1.0</title>
+<meta name="description" content="Mortaller Store v1.0 — Lightweight PS3 content hub (PKG games, homebrew & emulators). Designed for modded PS3 systems." />
+<style>
+  :root {
+    --bg: #0f1724;
+    --card: #0b1220;
+    --accent: #e63946;
+    --muted: #94a3b8;
+    --glass: rgba(255,255,255,0.03);
+  }
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    margin: 0;
+    font-family: Inter, system-ui, Segoe UI, Roboto, Helvetica, Arial;
+    color: #e6eef8;
+    background: linear-gradient(180deg, #071023 0%, #071631 100%);
+    -webkit-font-smoothing: antialiased;
+  }
+  .container {
+    max-width: 1100px;
+    margin: 28px auto;
+    padding: 16px;
+  }
+  header {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .brand {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+  }
+  .logo {
+    width: 56px;
+    height: 56px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #ef4444, #ff7b7b);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    color: white;
+    font-size: 20px;
+  }
+  h1 {
+    margin: 0;
+    font-size: 20px;
+  }
+  p.lead {
+    margin: 0;
+    color: var(--muted);
+    font-size: 13px;
+  }
+  nav .menu {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+  .btn {
+    background: var(--accent);
+    color: white;
+    padding: 8px 12px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+  }
+  .searchbar {
+    display: flex;
+    gap: 8px;
+    margin: 18px 0;
+  }
+  .searchbar input {
+    flex: 1;
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid rgba(255,255,255,0.04);
+    background: var(--card);
+    color: white;
+  }
+  .searchbar button {
+    padding: 12px;
+    border-radius: 10px;
+    border: none;
+    background: var(--accent);
+    color: white;
+    font-weight: 700;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+  }
+  .card {
+    background: var(--card);
+    padding: 12px;
+    border-radius: 12px;
+    box-shadow: 0 6px 20px rgba(2,6,23,0.6);
+  }
+  .thumb {
+    height: 120px;
+    border-radius: 8px;
+    background: var(--glass);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--muted);
+    font-weight: 700;
+  }
+  .meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 10px;
+  }
+  .tag {
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .small {
+    font-size: 13px;
+    color: #cfe3ff;
+  }
+  footer {
+    margin-top: 22px;
+    padding: 14px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+  }
+  @media (max-width: 900px) {
+    .grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (max-width: 600px) {
+    header {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    .grid {
+      grid-template-columns: 1fr;
+    }
+    .logo {
+      width: 46px;
+      height: 46px;
+    }
+  }
+  .badge {
+    background: rgba(255,255,255,0.03);
+    padding: 6px 8px;
+    border-radius: 8px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .download {
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.06);
+    padding: 8px 10px;
+    border-radius: 8px;
+    color: #dff0ff;
+    text-decoration: none;
+    font-weight: 600;
+  }
+  .tutorial {
+    background: var(--card);
+    border-radius: 12px;
+    padding: 16px;
+    margin-top: 18px;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.4;
+  }
+  .tutorial h3 {
+    color: #e63946;
+    margin-top: 0;
+  }
+</style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">M</div>
+        <div>
+          <h1>Mortaller Store <span style="font-weight:500;color:var(--muted);font-size:13px">v1.0</span></h1>
+          <p class="lead">Lightweight PS3 hub — PKG games, homebrew apps, and classic emulators. For modded PS3.</p>
+        </div>
+      </div>
+      <nav>
+        <div class="menu">
+          <a class="badge" href="#categories">Categories</a>
+          <a class="badge" href="#about">About</a>
+          <a class="btn" href="#tutorial">How to Install</a>
+        </div>
+      </nav>
+    </header>
+
+    <section class="searchbar" role="search">
+      <input id="q" placeholder="Search games / homebrew / emulator" aria-label="Search" />
+      <button id="searchBtn">Search</button>
+    </section>
+
+    <section id="featured">
+      <h2 style="color:#cfe3ff;margin:6px 0">Featured</h2>
+      <div class="grid" id="items">
+        <article class="card" data-title="Grand Theft Auto V" data-tags="ps3,game,gta">
+          <div class="thumb">GTA V</div>
+          <div style="margin-top:8px"><strong>Grand Theft Auto V (USA)</strong></div>
+          <div class="meta">
+            <span class="tag">ZIP • ~50 GB</span>
+            <a class="download" href="https://sto1.romsforever.co/0:/PS3-PSN/Grand%20Theft%20Auto%20V%20(USA).zip?token=c3VbalVnRlBHEG91UHUdYV9UQRFxc1h0UA%3D%3D" target="_blank" rel="noopener noreferrer">Download ZIP</a>
+          </div>
+          <div class="small">Note: Extract PKG from ZIP before installing.</div>
+        </article>
+
+        <article class="card" data-title="Red Dead Redemption" data-tags="ps3,game,rdr">
+          <div class="thumb">RDR</div>
+          <div style="margin-top:8px"><strong>Red Dead Redemption (USA)</strong></div>
+          <div class="meta">
+            <span class="tag">ZIP • ~16 GB</span>
+            <a class="download" href="https://sto1.romsforever.co/0:/PS3-PSN/Red%20Dead%20Redemption%20(USA).zip?token=c3VbalVnRlBHEG91UHUdYV9UQRFxc1h8UA%3D%3D" target="_blank" rel="noopener noreferrer">Download ZIP</a>
+          </div>
+          <div class="small">Note: Extract PKG from ZIP before installing.</div>
+        </article>
+
+        <article class="card" data-title="Minecraft PS3 Edition" data-tags="ps3,game,minecraft">
+          <div class="thumb">MC</div>
+          <div style="margin-top:8px"><strong>Minecraft PS3 Edition (Trial)</strong></div>
+          <div class="meta">
+            <span class="tag">ZIP • Trial</span>
+            <a class="download" href="https://sto1.romsforever.co/0:/PS3-PSN/Minecraft%20-%20PlayStation%203%20Edition%20(Europe)%20(Trial).zip?token=c3VbalVnRlBHEG91UHUdYV9UQRFxc1p2UA%3D%3D" target="_blank" rel="noopener noreferrer">Download ZIP</a>
+          </div>
+          <div class="small">Note: Extract PKG from ZIP before installing.</div>
+        </article>
+
+        <article class="card" data-title="Mortal Kombat Komplete Edition" data-tags="ps3,game,mk">
+          <div class="thumb">MK</div>
+          <div style="margin-top:8px"><strong>Mortal Kombat - Komplete Edition (USA)</strong></div>
+          <div class="meta">
+            <span class="tag">ZIP • ~5 GB</span>
+            <a class="download" href="https://sto.romsfast.com/PS3-DEC/Mortal%20Kombat%20-%20Komplete%20Edition%20(USA)%20(EnFrDeEsItPt).zip?token=c3VbalVnRlBHEG91UHUdYV9UQRFxc112Ug%3D%3D" target="_blank" rel="noopener noreferrer">Download ZIP</a>
+          </div>
+          <div class="small">Note: Extract PKG from ZIP before installing.</div>
+        </article>
+
+        <article class="card" data-title="Tekken 6" data-tags="ps3,game,tekken">
+          <div class="thumb">TK6</div>
+          <div style="margin-top:8px"><strong>Tekken 6 (USA)</strong></div>
+          <div class="meta">
+            <span class="tag">ZIP • ~8 GB</span>
+            <a class="download" href="https://sto.romsfast.com/PS3-DEC/Tekken%206%20(USA)%20(EnJaFrDeEsItKoRu).zip?token=c3VbalVnRlBHEG91UHUdYV9UQRFxc1x3UQ%3D%3D" target="_blank" rel="noopener noreferrer">Download ZIP</a>
+          </div>
+          <div class="small">Note: Extract PKG from ZIP before installing.</div>
+        </article>
+      </div>
+    </section>
+
+    <section id="categories" style="margin-top:18px">
+      <h2 style="color:#cfe3ff;margin:6px 0">Categories</h2>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+        <span class="badge">All</span>
+        <span class="badge">PKG Games</span>
+        <span class="badge">Homebrew</span>
+        <span class="badge">PS1 Classics</span>
+        <span class="badge">Emulators</span>
+        <span class="badge">Utilities</span>
+      </div>
+    </section>
+
+    <section class="tutorial" id="tutorial">
+      <h3>How to Install PKG Files on Your PS3</h3>
+      <ol>
+        <li>Download the ZIP file from the links above.</li>
+        <li>Extract the ZIP file on your PC or device to get the <code>.pkg</code> file(s).</li>
+        <li>Copy the PKG files to a USB drive formatted as FAT32.</li>
+        <li>Plug the USB drive into your PS3 and navigate to <em>Game &gt; Install Package Files</em>.</li>
+        <li>Select the PKG files and install.</li>
+        <li>If the game requires a RAP file, copy the RAP file to <code>/dev_hdd0/home/00000001/exdata/</code> on your PS3.</li>
+        <li>Enjoy your game!</li>
+      </ol>
+      <p><strong>Note:</strong> If you only have ZIP files, you must extract PKG files before installing on PS3.</p>
+    </section>
+
+    <footer>
+      Mortaller Store v1.0 • Built for modded PS3 • Made by Nihad
+    </footer>
+  </div>
+
+  <script>
+    const items = Array.from(document.querySelectorAll('#items article'));
+    const q = document.getElementById('q');
+    document.getElementById('searchBtn').addEventListener('click', doSearch);
+    q.addEventListener('keydown', e => { if (e.key === 'Enter') doSearch(); });
+
+    function doSearch() {
+      const term = q.value.trim().toLowerCase();
+      if (!term) {
+        items.forEach(i => i.style.display = 'block');
+        return;
+      }
+      items.forEach(i => {
+        const title = i.dataset.title.toLowerCase();
+        const tags = i.dataset.tags.toLowerCase();
+        if (title.includes(term) || tags.includes(term)) i.style.display = 'block';
+        else i.style.display = 'none';
+      });
+    }
+  </script>
+</body>
+</html>
